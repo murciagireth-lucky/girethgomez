@@ -176,9 +176,20 @@
   <!-- CONTENIDO PRINCIPAL -->
   <div id="productos" class="main-content contenido activo">
     <h4 class="mb-4 text-info">🛍️ Productos en Oferta</h4>
-    <form action="{{route('form_productos')}}">
-      <button class="btn btn-danger mb-3">Agregar Producto</button>
-    </form>
+
+{{-- ✅ MENSAJE DE PRODUCTO REGISTRADO CORRECTAMENTE --}}
+@if(session('success'))
+  <div class="alert alert-success alert-dismissible fade show" role="alert">
+    <i class="bi bi-check-circle-fill me-2"></i>
+    {{ session('success') }}
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+@endif
+
+<form action="{{route('form_productos')}}">
+  <button class="btn btn-danger mb-3">Agregar Producto</button>
+</form>
+
 
     <div class="row g-4">
       @foreach($producto as $productos)
